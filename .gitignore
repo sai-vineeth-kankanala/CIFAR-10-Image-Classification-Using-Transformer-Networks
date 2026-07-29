@@ -28,3 +28,5 @@ ENV/
 Thumbs.db
 task_log.txt
 inspect_nb.py
+plot_*.png
+

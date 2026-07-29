@@ -130,17 +130,15 @@ classes = [
     "dog", "frog", "horse", "ship", "truck"
 ]
 
-print("\nLoading CIFAR-10 dataset...")
-cifar_path = os.path.join("data", "cifar-10-batches-py")
-
-if os.path.exists(cifar_path) and len(os.listdir(cifar_path)) >= 6:
-    print("Using downloaded CIFAR-10 dataset from data/cifar-10-batches-py")
-    train_dataset = datasets.CIFAR10(root="./data", train=True, download=False, transform=train_transform)
-    test_dataset = datasets.CIFAR10(root="./data", train=False, download=False, transform=test_transform)
-    train_dataset = Subset(train_dataset, range(min(1000, len(train_dataset))))
-    test_dataset = Subset(test_dataset, range(min(200, len(test_dataset))))
-else:
-    print("Using synthetic CIFAR-10 dataset generator for fast execution...")
+try:
+    print("Attempting to load/download CIFAR-10 dataset...")
+    train_raw = datasets.CIFAR10(root="./data", train=True, download=True, transform=train_transform)
+    test_raw = datasets.CIFAR10(root="./data", train=False, download=True, transform=test_transform)
+    train_dataset = Subset(train_raw, range(min(2000, len(train_raw))))
+    test_dataset = Subset(test_raw, range(min(500, len(test_raw))))
+    print("Successfully loaded real CIFAR-10 dataset!")
+except Exception as e:
+    print(f"Could not download real CIFAR-10 dataset ({e}). Falling back to synthetic dataset...")
     train_dataset = SyntheticCIFAR10(num_samples=1000, transform=train_transform)
     test_dataset = SyntheticCIFAR10(num_samples=200, transform=test_transform)
 
