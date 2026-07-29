@@ -87,7 +87,7 @@ Sample test set predictions displaying ground truth vs predicted labels with col
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<your-username>/CIFAR-10-Image-Classification-Using-Transformer-Networks.git
+   git clone https://github.com/sai-vineeth-kankanala/CIFAR-10-Image-Classification-Using-Transformer-Networks.git
    cd CIFAR-10-Image-Classification-Using-Transformer-Networks
    ```
 
